@@ -20,6 +20,8 @@ async def test_stopping_inflight_cast_connection_is_diagnostic_not_error(monkeyp
     entered, release, stop = threading.Event(), threading.Event(), threading.Event()
     logger = logging.getLogger("pychromecast.socket_client")
     client = SimpleNamespace(
+        # PyChromecast 14.1.1 locks the client before starting the TCP attempt.
+        _socket_lock=threading.RLock(),
         socket=None, _request_callbacks={}, tries=1, connecting=True,
         services={HostServiceInfo("192.0.2.10", 8009)}, retry_wait=0.01,
         stop=stop, host="speaker.invalid", port=8009, zconf=None, timeout=0.1,
@@ -63,7 +65,7 @@ async def test_stopping_inflight_cast_connection_is_diagnostic_not_error(monkeyp
     with caplog.at_level(logging.DEBUG, logger="pychromecast.socket_client"):
         worker.start()
         try:
-            assert entered.wait(2)
+            assert entered.wait(2), repr(failures)
             await entity._async_disconnect_chromecast()
         finally:
             release.set()
