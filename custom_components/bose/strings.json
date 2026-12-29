@@ -91,6 +91,9 @@
     "button": {
       "bluetooth_pairing": {
         "name": "Bluetooth Pairing"
+      },
+      "play_lightbar_animation": {
+        "name": "Play LED animation"
       }
     },
     "media_player": {
@@ -133,6 +136,9 @@
           "sync_to_room": "Sync with TV",
           "sync_with_group": "Sync with Group"
         }
+      },
+      "lightbar_animation": {
+        "name": "LED animation"
       }
     },
     "sensor": {

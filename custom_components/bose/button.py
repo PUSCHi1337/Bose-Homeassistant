@@ -13,6 +13,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import _LOGGER, DOMAIN
 from .entity import BoseBaseEntity
+from .lightbar import LightbarControls, lightbar_controls
 
 
 async def async_setup_entry(
@@ -37,6 +38,10 @@ async def async_setup_entry(
         entities.append(BoseBluetoothPairButton(speaker, config_entry))
 
     # Add button entity with device info
+    controls = lightbar_controls(hass.data[DOMAIN][config_entry.entry_id])
+    if controls is not None:
+        entities.append(BoseLightbarButton(controls))
+
     async_add_entities(
         entities,
         update_before_add=False,
@@ -144,3 +149,30 @@ class BoseBluetoothPairButton(BoseBaseEntity, ButtonEntity):
                 translation_key="bluetooth_pairing_failed",
                 translation_placeholders={"error": str(err)},
             ) from err
+
+
+class BoseLightbarButton(BoseBaseEntity, ButtonEntity):
+    """Play the locally selected animation once."""
+
+    _attr_translation_key = "play_lightbar_animation"
+    _attr_icon = "mdi:play-circle-outline"
+    _attr_should_poll = False
+
+    def __init__(self, controls: LightbarControls) -> None:
+        super().__init__(controls.speaker)
+        self.controls = controls
+
+    @property
+    def available(self) -> bool:
+        return (
+            super().available
+            and self.controls.ready()
+            and self.controls.selected is not None
+        )
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        self.async_on_remove(self.controls.listen(self.async_write_ha_state))
+
+    async def async_press(self) -> None:
+        await self.controls.play_once()

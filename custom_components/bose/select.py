@@ -16,6 +16,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import _LOGGER, DOMAIN
 from .entity import BoseBaseEntity
+from .lightbar import LightbarControls, lightbar_controls
 
 HUMINZED_OPTIONS = {
     # Audio Mode
@@ -65,6 +66,10 @@ async def async_setup_entry(
 
     if speaker.has_capability("/cec"):
         entities.append(BoseCecSettingsSelect(speaker, system_info, config_entry, hass))
+
+    controls = lightbar_controls(hass.data[DOMAIN][config_entry.entry_id])
+    if controls is not None:
+        entities.append(BoseLightbarSelect(controls))
 
     async_add_entities(entities, update_before_add=False)
 
@@ -256,3 +261,38 @@ class BoseCecSettingsSelect(BoseBaseSelect):
             hass,
         )
         self._attr_translation_key = "cec_settings"
+
+
+class BoseLightbarSelect(BoseBaseEntity, SelectEntity):
+    """Select a built-in light pattern without playing it."""
+
+    _attr_translation_key = "lightbar_animation"
+    _attr_icon = "mdi:led-strip-variant"
+    _attr_should_poll = False
+
+    def __init__(self, controls: LightbarControls) -> None:
+        super().__init__(controls.speaker)
+        self.controls = controls
+
+    @property
+    def available(self) -> bool:
+        return super().available and self.controls.ready() and bool(self.options)
+
+    @property
+    def options(self) -> list[str]:
+        return self.controls.options
+
+    @property
+    def current_option(self) -> str | None:
+        return self.controls.selected
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        await self.async_update()
+        self.async_on_remove(self.controls.listen(self.async_write_ha_state))
+
+    async def async_update(self) -> None:
+        await self.controls.refresh()
+
+    async def async_select_option(self, option: str) -> None:
+        self.controls.choose(option)

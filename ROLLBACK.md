@@ -13,6 +13,9 @@ Before installation:
 
 Rollback:
 1. Restore the preserved `custom_components/bose` directory and its exact manifest.
+   For a rollback from 1.4.1, reinstall **v1.4.0** from the same repository
+   and restart Home Assistant. The two LED entities will no longer be provided.
+   The original light bar actions and the pinned pybose version are unchanged.
    For a rollback from 1.4.0, select **v1.3.6** in Marketplace or HACS and
    restart Home Assistant. Both versions use the same pinned pybose source.
    The firmware entity and light bar actions require 1.4.0. Restoring integration

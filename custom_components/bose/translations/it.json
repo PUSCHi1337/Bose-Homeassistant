@@ -91,6 +91,9 @@
     "button": {
       "bluetooth_pairing": {
         "name": "Accoppiamento Bluetooth"
+      },
+      "play_lightbar_animation": {
+        "name": "Avvia animazione LED"
       }
     },
     "media_player": {
@@ -133,6 +136,9 @@
           "sync_to_room": "Sincronizza con TV",
           "sync_with_group": "Sincronizza con gruppo"
         }
+      },
+      "lightbar_animation": {
+        "name": "Animazione LED"
       }
     },
     "sensor": {

@@ -17,7 +17,8 @@ not install these changes.
 
 [![Offline integration tests](https://github.com/PUSCHi1337/Bose-Homeassistant/actions/workflows/offline-tests.yml/badge.svg?branch=main)](https://github.com/PUSCHi1337/Bose-Homeassistant/actions/workflows/offline-tests.yml)
 
-Version **1.4.0** adds [light bar actions](#light-bar-actions) and
+Version **1.4.1** adds an [LED animation selector and play button](#light-bar-actions)
+to supported speakers. Version **1.4.0** introduced [light bar actions](#light-bar-actions) and
 [speaker firmware updates](#speaker-firmware). It retains these stability fixes:
 
 - Discovery browser cleanup, a shared connection handshake and bounded recovery.
@@ -84,6 +85,19 @@ compatibility guarantee for this fork.
 ![Media player preview](images/media_player.jpg)
 
 ### Light bar actions
+
+On a supported speaker's device page, choose **LED animation**, then press
+**Play LED animation** to play it once. Selection is local to that speaker in
+Home Assistant. It starts empty after an integration reload or HA restart.
+The button becomes available after a selection. Use the same button again
+to replay the pattern.
+
+The selector reads the speaker's own sorted list on setup and reconnect.
+A press rechecks the list and prefers a smooth transition. Neither selection
+nor reconnect starts an animation. Both controls are unavailable offline.
+There is no periodic light bar polling. The names come from the firmware,
+so availability, appearance and duration can vary. To clear a lingering
+pattern use the stop action below.
 
 In **Developer tools → Actions**,
 select the Bose speaker itself. The speaker must be connected and advertise

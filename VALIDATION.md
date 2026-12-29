@@ -1,5 +1,13 @@
 # Validation and remaining limits
 
+## Version 1.4.1
+
+Offline tests use a simulated speaker and check platform setup, dynamic
+options, isolation between entries, availability, error handling and the
+single light bar request made after validation. They do not prove physical
+visibility or the duration of a particular pattern. A device check can be
+limited to inspecting the options and verifying that selection stays local.
+
 ## Version 1.4.0
 
 The integration keeps the same pybose pin as 1.3.6. Offline tests cover
