@@ -33,6 +33,7 @@ from .const import (
     TOKEN_RETRY_DELAY,
 )
 from .coordinator import BoseCoordinator
+from .lightbar import register_lightbar_services
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
@@ -515,6 +516,7 @@ def setup(hass: HomeAssistant, config: ConfigEntry) -> bool:
 
         await speaker.remove_bluetooth_sink_device(mac_address)
 
+    register_lightbar_services(hass)
     hass.services.register(
         DOMAIN,
         "remove_bluetooth_device",

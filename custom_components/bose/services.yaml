@@ -98,3 +98,42 @@ set_bluetooth_pairable:
         device:
           integration: bose
       description: 'The Bose device to enable pairing mode on.'
+
+get_lightbar_animations:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: bose
+
+play_lightbar_animation:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: bose
+    animation:
+      required: true
+      selector:
+        text:
+    transition:
+      default: SMOOTH
+      selector:
+        select:
+          options:
+            - SMOOTH
+            - IMMEDIATE
+    repeat:
+      default: false
+      selector:
+        boolean:
+
+stop_lightbar_animation:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: bose

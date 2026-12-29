@@ -235,6 +235,18 @@
     },
     "media_playback_failed": {
       "message": "Wiedergabe des Mediums {media_id} fehlgeschlagen: {error}"
+    },
+    "lightbar_offline": {
+      "message": "Der Lautsprecher ist offline."
+    },
+    "lightbar_unavailable": {
+      "message": "Dieser Lautsprecher unterstützt keine Steuerung der Lichtleiste."
+    },
+    "lightbar_failed": {
+      "message": "Der Lautsprecher hat keine gültige Antwort zur Lichtleiste geliefert."
+    },
+    "lightbar_invalid": {
+      "message": "Bitte eine vom Lautsprecher unterstützte Animation und einen passenden Übergang wählen."
     }
   },
   "services": {
@@ -265,6 +277,45 @@
         }
       },
       "name": "Benutzerdefinierte Anfrage senden"
+    },
+    "get_lightbar_animations": {
+      "name": "Lichtanimationen auflisten",
+      "description": "Zeigt die aktuelle Animation sowie die unterstützten Animationen und Übergänge an.",
+      "fields": {
+        "device_id": {
+          "name": "Lautsprecher"
+        }
+      }
+    },
+    "play_lightbar_animation": {
+      "name": "Lichtanimation starten",
+      "description": "Startet eine integrierte Animation auf der Lichtleiste des Lautsprechers.",
+      "fields": {
+        "device_id": {
+          "name": "Lautsprecher"
+        },
+        "animation": {
+          "name": "Animation",
+          "description": "Den genauen Namen aus der Aktion „Lichtanimationen auflisten“ verwenden."
+        },
+        "transition": {
+          "name": "Übergang",
+          "description": "Sanft (SMOOTH) oder sofort (IMMEDIATE) starten."
+        },
+        "repeat": {
+          "name": "Wiederholen",
+          "description": "Wiederholen, bis die Animation gestoppt oder ersetzt wird."
+        }
+      }
+    },
+    "stop_lightbar_animation": {
+      "name": "Lichtanimation stoppen",
+      "description": "Stoppt die aktuelle Animation auf der Lichtleiste des Lautsprechers.",
+      "fields": {
+        "device_id": {
+          "name": "Lautsprecher"
+        }
+      }
     }
   }
 }

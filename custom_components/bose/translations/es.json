@@ -235,6 +235,18 @@
     },
     "media_playback_failed": {
       "message": "Error al reproducir el medio {media_id}: {error}"
+    },
+    "lightbar_offline": {
+      "message": "El altavoz está desconectado."
+    },
+    "lightbar_unavailable": {
+      "message": "Este altavoz no admite el control de la barra de luz."
+    },
+    "lightbar_failed": {
+      "message": "El altavoz no ha enviado una respuesta válida sobre la barra de luz."
+    },
+    "lightbar_invalid": {
+      "message": "Elige una animación y una transición compatibles con este altavoz."
     }
   },
   "services": {
@@ -265,6 +277,45 @@
         }
       },
       "name": "Enviar solicitud personalizada"
+    },
+    "get_lightbar_animations": {
+      "name": "Listar animaciones de la barra de luz",
+      "description": "Muestra la animación actual y las animaciones y transiciones disponibles.",
+      "fields": {
+        "device_id": {
+          "name": "Altavoz"
+        }
+      }
+    },
+    "play_lightbar_animation": {
+      "name": "Iniciar animación de la barra de luz",
+      "description": "Inicia una animación integrada en el altavoz seleccionado.",
+      "fields": {
+        "device_id": {
+          "name": "Altavoz"
+        },
+        "animation": {
+          "name": "Animación",
+          "description": "Usa el nombre exacto de la lista de animaciones."
+        },
+        "transition": {
+          "name": "Transición",
+          "description": "Inicio suave o inmediato."
+        },
+        "repeat": {
+          "name": "Repetir",
+          "description": "Repetir hasta que se detenga o se sustituya la animación."
+        }
+      }
+    },
+    "stop_lightbar_animation": {
+      "name": "Detener animación de la barra de luz",
+      "description": "Detiene la animación actual del altavoz seleccionado.",
+      "fields": {
+        "device_id": {
+          "name": "Altavoz"
+        }
+      }
     }
   }
 }

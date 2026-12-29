@@ -269,6 +269,18 @@
         },
         "speaker_not_found": {
             "message": "No speaker found for device ID: {device_id}"
+        },
+        "lightbar_offline": {
+            "message": "The speaker is offline."
+        },
+        "lightbar_unavailable": {
+            "message": "This speaker does not support light bar controls."
+        },
+        "lightbar_failed": {
+            "message": "The speaker did not return a valid response to the light bar request."
+        },
+        "lightbar_invalid": {
+            "message": "Choose an animation and transition supported by this speaker."
         }
     },
     "services": {
@@ -299,6 +311,45 @@
                 }
             },
             "name": "Send Custom Request"
+        },
+        "get_lightbar_animations": {
+            "name": "List light bar animations",
+            "description": "Read the current animation and the animations and transitions supported by this speaker.",
+            "fields": {
+                "device_id": {
+                    "name": "Speaker"
+                }
+            }
+        },
+        "play_lightbar_animation": {
+            "name": "Play light bar animation",
+            "description": "Start a built-in animation on the selected speaker.",
+            "fields": {
+                "device_id": {
+                    "name": "Speaker"
+                },
+                "animation": {
+                    "name": "Animation",
+                    "description": "Use an exact name from List light bar animations."
+                },
+                "transition": {
+                    "name": "Transition",
+                    "description": "Start smoothly or immediately."
+                },
+                "repeat": {
+                    "name": "Repeat",
+                    "description": "Loop until stopped or replaced."
+                }
+            }
+        },
+        "stop_lightbar_animation": {
+            "name": "Stop light bar animation",
+            "description": "Stop the current animation on the selected speaker.",
+            "fields": {
+                "device_id": {
+                    "name": "Speaker"
+                }
+            }
         }
     }
 }
