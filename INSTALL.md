@@ -1,7 +1,7 @@
 # Installation
 
 Use a published release from the [release list](https://github.com/PUSCHi1337/Bose-Homeassistant/releases).
-The current source version is **1.4.0**. The previous stable version is **1.3.6**.
+The current source version is **1.4.1**. The previous stable version is **1.4.0**.
 The declared minimum Home Assistant version is **2026.10.4**, which is also the
 version used in CI. Read [VALIDATION.md](VALIDATION.md) for test coverage and
 remaining limits before installing.
@@ -15,7 +15,7 @@ existing installation, keep its Bose entry under **Settings → Devices & servic
 
 1. In HACS, open the menu and choose **Custom repositories**.
 2. Add `https://github.com/PUSCHi1337/Bose-Homeassistant` with type **Integration**.
-3. Open **Bose stability fork** and select the published **v1.4.0** release.
+3. Open **Bose stability fork** and select the published **v1.4.1** release.
 4. Download the selected version and restart Home Assistant at a suitable time.
 5. For a new installation, add **Bose** under **Settings → Devices & services**.
    For an upgrade, keep the existing entry and check its entities and logs.
@@ -38,7 +38,7 @@ See the official [custom repository guide](https://hacs.dev/docs/faq/custom_repo
 
 ## Manual installation
 
-1. Open the published **v1.4.0** entry in the
+1. Open the published **v1.4.1** entry in the
    [release list](https://github.com/PUSCHi1337/Bose-Homeassistant/releases)
    and download **Source code (zip)**.
 2. Extract it. Inside the top-level repository folder, locate
