@@ -158,3 +158,16 @@ async def test_lost_start_response_does_not_retry(firmware, speaker):
     with pytest.raises(ServiceValidationError):
         await firmware.async_install(None, False)
     assert speaker._request.await_count == 2
+
+
+async def test_ha_install_wrapper_does_not_clear_speaker_progress(firmware):
+    await firmware.async_update()
+    firmware.async_write_ha_state = Mock()
+    await firmware.async_install_with_progress(None, False)
+    assert firmware.in_progress
+    firmware._notification({"header": {"resource": STATUS}, "body": {
+        "status": "UP_TO_DATE", "availableVersion": "", "pendingUpdate": False, "percent": 0,
+    }})
+    assert not firmware.in_progress
+    assert firmware.update_percentage is None
+    assert firmware.state == "off"

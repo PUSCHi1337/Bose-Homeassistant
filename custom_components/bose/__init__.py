@@ -33,6 +33,7 @@ from .const import (
     TOKEN_RETRY_DELAY,
 )
 from .coordinator import BoseCoordinator
+from .device import config_entry_id
 from .lightbar import register_lightbar_services
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
@@ -468,11 +469,12 @@ def setup(hass: HomeAssistant, config: ConfigEntry) -> bool:
 
         device_registry = dr.async_get(hass)
         device_entry = device_registry.async_get(ha_device_id)
-        if device_entry is None or device_entry.primary_config_entry is None:
+        entry_id = config_entry_id(device_entry)
+        if entry_id is None:
             raise ValueError(
                 f"No valid config entry found for Home Assistant device_id: {ha_device_id}"
             )
-        speaker = hass.data[DOMAIN][device_entry.primary_config_entry]["speaker"]
+        speaker = hass.data.get(DOMAIN, {}).get(entry_id, {}).get("speaker")
 
         if not speaker:
             raise ValueError(
@@ -499,13 +501,14 @@ def setup(hass: HomeAssistant, config: ConfigEntry) -> bool:
         # Find the matching speaker instance
         device_registry = dr.async_get(hass)
         device_entry = device_registry.async_get(ha_device_id)
-        if device_entry is None or device_entry.primary_config_entry is None:
+        entry_id = config_entry_id(device_entry)
+        if entry_id is None:
             raise ServiceValidationError(
                 translation_domain=DOMAIN,
                 translation_key="config_entry_not_found",
                 translation_placeholders={"device_id": ha_device_id},
             )
-        speaker = hass.data[DOMAIN][device_entry.primary_config_entry]["speaker"]
+        speaker = hass.data.get(DOMAIN, {}).get(entry_id, {}).get("speaker")
 
         if not speaker:
             raise ServiceValidationError(

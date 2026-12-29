@@ -14,6 +14,7 @@ except ImportError:  # Older Home Assistant versions
     import voluptuous as vol
 
 from .const import DOMAIN
+from .device import config_entry_id
 
 RESOURCE = "/ui/lightbar"
 
@@ -37,28 +38,29 @@ PLAY = vol.Schema({
 def _speaker(hass: HomeAssistant, device_id: str) -> BoseSpeaker:
     """Resolve the actual speaker, excluding linked accessories and stale entries."""
     device = dr.async_get(hass).async_get(device_id)
-    if device is not None:
-        for entry_id in device.config_entries:
-            runtime = hass.data.get(DOMAIN, {}).get(entry_id, {})
-            speaker = runtime.get("speaker")
-            if speaker is None or runtime.get("stopping"):
-                continue
-            if (DOMAIN, speaker.get_device_id()) not in device.identifiers:
-                continue
-            if not speaker.is_connected():
-                raise HomeAssistantError(
-                    translation_domain=DOMAIN, translation_key="lightbar_offline"
-                )
-            if not speaker.has_capability(RESOURCE):
-                raise ServiceValidationError(
-                    translation_domain=DOMAIN, translation_key="lightbar_unavailable"
-                )
-            return speaker
-    raise ServiceValidationError(
-        translation_domain=DOMAIN,
-        translation_key="speaker_not_found",
-        translation_placeholders={"device_id": device_id},
-    )
+    entry_id = config_entry_id(device)
+    runtime = hass.data.get(DOMAIN, {}).get(entry_id, {})
+    speaker = runtime.get("speaker")
+    if (
+        device is None
+        or speaker is None
+        or runtime.get("stopping")
+        or (DOMAIN, speaker.get_device_id()) not in device.identifiers
+    ):
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="speaker_not_found",
+            translation_placeholders={"device_id": device_id},
+        )
+    if not speaker.is_connected():
+        raise HomeAssistantError(
+            translation_domain=DOMAIN, translation_key="lightbar_offline"
+        )
+    if not speaker.has_capability(RESOURCE):
+        raise ServiceValidationError(
+            translation_domain=DOMAIN, translation_key="lightbar_unavailable"
+        )
+    return speaker
 
 
 async def _request(speaker: BoseSpeaker, method: str, body=None) -> dict[str, Any]:

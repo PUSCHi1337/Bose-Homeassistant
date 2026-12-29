@@ -31,9 +31,9 @@ def actions(hass, speaker, monkeypatch):
     hass.data["bose"] = {"entry": {"speaker": speaker}}
     devices = {
         "bar": SimpleNamespace(
-            config_entries={"entry"}, identifiers={("bose", speaker.get_device_id())}
+            config_entry_id="entry", identifiers={("bose", speaker.get_device_id())}
         ),
-        "sub": SimpleNamespace(config_entries={"entry"}, identifiers={("bose", "sub")}),
+        "sub": SimpleNamespace(config_entry_id="entry", identifiers={("bose", "sub")}),
     }
     registry = SimpleNamespace(async_get=devices.get)
     monkeypatch.setattr(bose.dr, "async_get", lambda _: registry)
@@ -50,7 +50,8 @@ def actions(hass, speaker, monkeypatch):
 
     async def call(name, device_id="bar", **kwargs):
         handler, options = registered[name]
-        data = options["schema"]({"device_id": device_id, **kwargs})
+        schema = options.get("schema", dict)
+        data = schema({"device_id": device_id, **kwargs})
         return await handler(SimpleNamespace(data=data))
 
     return call
@@ -158,3 +159,22 @@ async def test_unload_during_lookup_blocks_play(actions, speaker, hass):
     with pytest.raises(ServiceValidationError):
         await actions(PLAY, animation="PULSE")
     speaker._request.assert_awaited_once_with(RESOURCE, "GET", None)
+
+
+async def test_custom_get_uses_current_device_registry(actions, speaker):
+    response = await actions("send_custom_request", resource=RESOURCE, method="GET")
+    assert response["summary"].startswith("Successfully")
+    assert [r["method"] for r in speaker.requests] == ["GET"]
+
+
+def test_registry_fallback_is_lazy():
+    class Device:
+        config_entry_id = "entry"
+
+        @property
+        def primary_config_entry(self):
+            raise AssertionError("Deprecated property accessed on a current device")
+
+    assert bose.config_entry_id(Device()) == "entry"
+    assert bose.config_entry_id(SimpleNamespace(primary_config_entry="legacy")) == "legacy"
+    assert bose.config_entry_id(None) is None
