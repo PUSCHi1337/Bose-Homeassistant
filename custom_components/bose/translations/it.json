@@ -197,6 +197,11 @@
       "system_surround_level": {
         "name": "Surround"
       }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
+      }
     }
   },
   "exceptions": {
@@ -235,6 +240,24 @@
     },
     "media_playback_failed": {
       "message": "Riproduzione del media {media_id} non riuscita: {error}"
+    },
+    "lightbar_offline": {
+      "message": "L’altoparlante è offline."
+    },
+    "lightbar_unavailable": {
+      "message": "Questo altoparlante non supporta il controllo della barra luminosa."
+    },
+    "lightbar_failed": {
+      "message": "L’altoparlante non ha fornito una risposta valida per la barra luminosa."
+    },
+    "lightbar_invalid": {
+      "message": "Scegli un’animazione e una transizione supportate dall’altoparlante."
+    },
+    "firmware_not_ready": {
+      "message": "Nessun aggiornamento firmware corrispondente è pronto. Aggiorna lo stato e verifica la versione disponibile."
+    },
+    "firmware_unconfirmed": {
+      "message": "L’altoparlante non ha confermato l’avvio. Controlla lo stato prima di riprovare."
     }
   },
   "services": {
@@ -265,6 +288,45 @@
         }
       },
       "name": "Invia richiesta personalizzata"
+    },
+    "get_lightbar_animations": {
+      "name": "Elenca animazioni della barra luminosa",
+      "description": "Mostra l’animazione attuale e le animazioni e transizioni supportate.",
+      "fields": {
+        "device_id": {
+          "name": "Altoparlante"
+        }
+      }
+    },
+    "play_lightbar_animation": {
+      "name": "Avvia animazione della barra luminosa",
+      "description": "Avvia un’animazione integrata sull’altoparlante selezionato.",
+      "fields": {
+        "device_id": {
+          "name": "Altoparlante"
+        },
+        "animation": {
+          "name": "Animazione",
+          "description": "Usa il nome esatto riportato nell’elenco delle animazioni."
+        },
+        "transition": {
+          "name": "Transizione",
+          "description": "Avvio graduale o immediato."
+        },
+        "repeat": {
+          "name": "Ripeti",
+          "description": "Ripeti finché l’animazione non viene fermata o sostituita."
+        }
+      }
+    },
+    "stop_lightbar_animation": {
+      "name": "Ferma animazione della barra luminosa",
+      "description": "Ferma l’animazione attuale sull’altoparlante selezionato.",
+      "fields": {
+        "device_id": {
+          "name": "Altoparlante"
+        }
+      }
     }
   }
 }

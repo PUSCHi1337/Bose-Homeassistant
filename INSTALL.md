@@ -1,7 +1,7 @@
 # Installation
 
 Use a published release from the [release list](https://github.com/PUSCHi1337/Bose-Homeassistant/releases).
-The current source version is **1.3.6**; the earlier preview is **v1.3.5.post7**.
+The current source version is **1.4.0**. The previous stable version is **1.3.6**.
 The declared minimum Home Assistant version is **2026.10.4**, which is also the
 version used in CI. Read [VALIDATION.md](VALIDATION.md) for test coverage and
 remaining limits before installing.
@@ -15,9 +15,7 @@ existing installation, keep its Bose entry under **Settings → Devices & servic
 
 1. In HACS, open the menu and choose **Custom repositories**.
 2. Add `https://github.com/PUSCHi1337/Bose-Homeassistant` with type **Integration**.
-3. Open **Bose stability fork** and select the published **v1.3.6** release.
-   To use the older **v1.3.5.post7** preview instead, enable **Show beta versions**
-   if that version is hidden.
+3. Open **Bose stability fork** and select the published **v1.4.0** release.
 4. Download the selected version and restart Home Assistant at a suitable time.
 5. For a new installation, add **Bose** under **Settings → Devices & services**.
    For an upgrade, keep the existing entry and check its entities and logs.
@@ -40,7 +38,7 @@ See the official [custom repository guide](https://hacs.dev/docs/faq/custom_repo
 
 ## Manual installation
 
-1. Open the published **v1.3.6** entry in the
+1. Open the published **v1.4.0** entry in the
    [release list](https://github.com/PUSCHi1337/Bose-Homeassistant/releases)
    and download **Source code (zip)**.
 2. Extract it. Inside the top-level repository folder, locate
@@ -64,6 +62,8 @@ installation method for this fork.
 Check the loaded integration version, expected entity availability and fresh
 startup logs. An offline speaker should be unavailable. Accessories may remain
 unavailable after a standby restart until the speaker advertises them.
-No power-cycle or playback test is required to install this version.
+On supported speakers the Firmware entity reports the speaker's own version.
+Installing the integration does not request a speaker firmware update.
+Use `bose.get_lightbar_animations` to check supported patterns without starting one.
 
 See [ROLLBACK.md](ROLLBACK.md) to restore the previous files and dependency.
