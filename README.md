@@ -17,7 +17,8 @@ not install these changes.
 
 [![Offline integration tests](https://github.com/PUSCHi1337/Bose-Homeassistant/actions/workflows/offline-tests.yml/badge.svg?branch=main)](https://github.com/PUSCHi1337/Bose-Homeassistant/actions/workflows/offline-tests.yml)
 
-The latest stable release is **1.3.6**. The fixes cover:
+Version **1.4.0** adds [light bar actions](#light-bar-actions) and
+[speaker firmware updates](#speaker-firmware). It retains these stability fixes:
 
 - Discovery browser cleanup, a shared connection handshake and bounded recovery.
 - Entry-owned background tasks and the same client retained across address changes.
@@ -82,9 +83,9 @@ compatibility guarantee for this fork.
 ![Entity preview](images/entities.jpg)
 ![Media player preview](images/media_player.jpg)
 
-### Light bar actions (development branch)
+### Light bar actions
 
-These changes are not in the 1.3.6 release. In **Developer tools → Actions**,
+In **Developer tools → Actions**,
 select the Bose speaker itself. The speaker must be connected and advertise
 `/ui/lightbar`. The actions use the existing local connection on demand.
 
@@ -100,7 +101,7 @@ are supported. The action names follow the
 [upstream integration](https://github.com/cavefire/Bose-Homeassistant/tree/1.5.1)
 and the [light bar protocol](https://github.com/cavefire/pybose/blob/2026.12.6/pybose/speaker/ui.py).
 
-### Speaker firmware (development branch)
+### Speaker firmware
 
 The **Firmware** update entity belongs to the speaker. HACS tracks this
 integration separately. Speakers exposing `/system/update/status` report

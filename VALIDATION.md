@@ -1,5 +1,19 @@
 # Validation and remaining limits
 
+## Version 1.4.0
+
+The integration keeps the same pybose pin as 1.3.6. Offline tests cover
+light bar discovery, input validation, play and stop payloads, and target
+resolution across Home Assistant device registry versions. Firmware tests
+cover capability checks, availability, progress notifications, receiver
+cleanup, overlapping requests and changed offers. Installation requires a
+fresh matching offer. The integration does not automatically install firmware.
+
+Live evidence before release was limited to reading a Soundbar 700's
+capabilities, light bar options and firmware status. No physical animation,
+firmware installation, power cycle or firmware rollback was tested.
+Support depends on the speaker model, software and permissions.
+
 ## Version 1.3.6
 
 Integration **1.3.6** changes the owned Cast shutdown logger from the
@@ -30,8 +44,8 @@ selector, logger and connection-initialization code.
 The [integration workflow](https://github.com/PUSCHi1337/Bose-Homeassistant/actions/workflows/offline-tests.yml)
 runs:
 
-- **125 integration tests** with the HA-declared PyChromecast **14.0.10**.
-- The same **125 integration tests** with the manifest-resolved Cast dependency;
+- **160 integration tests** with the HA-declared PyChromecast **14.0.10**.
+- The same **160 integration tests** with the manifest-resolved Cast dependency;
   its exact installed version is printed in the job log.
 - **174 pinned library tests** with the HA dependency set.
 - **Two package checks**, repeated after the original-library downgrade and

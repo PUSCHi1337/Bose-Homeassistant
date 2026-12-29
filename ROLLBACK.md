@@ -13,6 +13,10 @@ Before installation:
 
 Rollback:
 1. Restore the preserved `custom_components/bose` directory and its exact manifest.
+   For a rollback from 1.4.0, select **v1.3.6** in Marketplace or HACS and
+   restart Home Assistant. Both versions use the same pinned pybose source.
+   The firmware entity and light bar actions require 1.4.0. Restoring integration
+   files cannot undo a speaker firmware installation.
    When returning from 1.3.6 to the fork's post7 preview, select **v1.3.5.post7**
    in HACS or restore that complete saved directory. The pybose source pin is
    identical between these two versions.
