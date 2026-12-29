@@ -65,7 +65,7 @@ def async_migrate_unique_id(hass: HomeAssistant, config_entry: ConfigEntry) -> N
 
 
 PLATFORMS = [
-    "media_player", "select", "number", "sensor", "binary_sensor", "switch", "button"
+    "media_player", "select", "number", "sensor", "binary_sensor", "switch", "button", "update"
 ]
 RECONNECT_CHECK_INTERVAL = 30
 RECONNECT_MAX_DELAY = 300

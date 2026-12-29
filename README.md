@@ -100,6 +100,21 @@ are supported. The action names follow the
 [upstream integration](https://github.com/cavefire/Bose-Homeassistant/tree/1.5.1)
 and the [light bar protocol](https://github.com/cavefire/pybose/blob/2026.12.6/pybose/speaker/ui.py).
 
+### Speaker firmware (development branch)
+
+The **Firmware** update entity belongs to the speaker. HACS tracks this
+integration separately. Speakers exposing `/system/update/status` report
+the installed version, an available version and progress when supplied.
+The integration uses the existing connection and skips reads while offline.
+
+Only speakers advertising `/system/update/start` support installation.
+The integration rechecks the offer before requesting installation and does
+not schedule updates. Installing via Home Assistant requests the version
+offered by Bose. Version selection, backup and rollback of device firmware
+are not provided. Keep power connected throughout an installation.
+The speaker's own update policy is unchanged. See the
+[upstream firmware interface](https://github.com/cavefire/pybose/blob/2026.12.6/pybose/speaker/system.py).
+
 ## Development and support
 
 Changes and discussion are tracked in the [fork pull requests](https://github.com/PUSCHi1337/Bose-Homeassistant/pulls).

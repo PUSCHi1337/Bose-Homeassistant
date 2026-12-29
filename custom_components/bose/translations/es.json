@@ -197,6 +197,11 @@
       "system_surround_level": {
         "name": "Sonido envolvente"
       }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
+      }
     }
   },
   "exceptions": {
@@ -247,6 +252,12 @@
     },
     "lightbar_invalid": {
       "message": "Elige una animación y una transición compatibles con este altavoz."
+    },
+    "firmware_not_ready": {
+      "message": "No hay ninguna actualización de firmware coincidente lista. Actualiza el estado y comprueba la versión disponible."
+    },
+    "firmware_unconfirmed": {
+      "message": "El altavoz no ha confirmado el inicio. Comprueba el estado antes de volver a intentarlo."
     }
   },
   "services": {

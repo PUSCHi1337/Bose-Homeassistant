@@ -45,7 +45,7 @@ def test_all_packaged_platforms_import_against_pinned_library(tmp_path, monkeypa
     monkeypatch.syspath_prepend(str(tmp_path))
     importlib.invalidate_caches()
     for platform in ("", "config_flow", "coordinator", "entity", "media_player",
-                     "number", "select", "switch", "sensor", "binary_sensor", "button"):
+                     "number", "select", "switch", "sensor", "binary_sensor", "button", "update"):
         suffix = "." + platform if platform else ""
         module = importlib.import_module("custom_components.bose" + suffix)
         assert str(tmp_path) in module.__file__

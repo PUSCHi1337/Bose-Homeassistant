@@ -197,6 +197,11 @@
       "system_surround_level": {
         "name": "Surround"
       }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
+      }
     }
   },
   "exceptions": {
@@ -247,6 +252,12 @@
     },
     "lightbar_invalid": {
       "message": "Scegli un’animazione e una transizione supportate dall’altoparlante."
+    },
+    "firmware_not_ready": {
+      "message": "Nessun aggiornamento firmware corrispondente è pronto. Aggiorna lo stato e verifica la versione disponibile."
+    },
+    "firmware_unconfirmed": {
+      "message": "L’altoparlante non ha confermato l’avvio. Controlla lo stato prima di riprovare."
     }
   },
   "services": {

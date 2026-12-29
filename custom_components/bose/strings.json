@@ -197,6 +197,11 @@
       "system_surround_level": {
         "name": "Surround"
       }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
+      }
     }
   },
   "exceptions": {
@@ -247,6 +252,12 @@
     },
     "lightbar_invalid": {
       "message": "Choose an animation and transition supported by this speaker."
+    },
+    "firmware_not_ready": {
+      "message": "No matching firmware update is ready. Refresh the speaker status and check the available version."
+    },
+    "firmware_unconfirmed": {
+      "message": "The speaker could not confirm the update request. Check the update status before retrying."
     }
   },
   "services": {
