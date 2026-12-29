@@ -3,19 +3,32 @@
 from typing import Any
 
 from pybose.BoseSpeaker import BoseRequestException, BoseSpeaker
-import voluptuous as vol
 
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import device_registry as dr
 
+try:
+    import probatio as vol
+except ImportError:  # Older Home Assistant versions
+    import voluptuous as vol
+
 from .const import DOMAIN
 
 RESOURCE = "/ui/lightbar"
-DEVICE = {vol.Required("device_id"): vol.All(str, vol.Length(min=1))}
+
+
+def _name(value: str) -> str:
+    """Reject empty identifiers and animation names before any request."""
+    if not isinstance(value, str) or not value.strip():
+        raise vol.Invalid("Expected a non-empty name")
+    return value.strip()
+
+
+DEVICE = {vol.Required("device_id"): _name}
 PLAY = vol.Schema({
     **DEVICE,
-    vol.Required("animation"): vol.All(str, str.strip, vol.Length(min=1)),
+    vol.Required("animation"): _name,
     vol.Optional("transition", default="SMOOTH"): vol.In(("SMOOTH", "IMMEDIATE")),
     vol.Optional("repeat", default=False): bool,
 })
@@ -97,11 +110,12 @@ def register_lightbar_services(hass: HomeAssistant) -> None:
             raise HomeAssistantError(
                 translation_domain=DOMAIN, translation_key="lightbar_offline"
             )
-        await _request(speaker, "PUT", {"nextValue": {
+        animation = {
             "value": data["animation"],
             "transition": data["transition"],
             "repeat": data["repeat"],
-        }})
+        }
+        await _request(speaker, "PUT", {"nextValue": animation})
 
     async def stop(call: ServiceCall) -> None:
         await _request(_speaker(hass, call.data["device_id"]), "DELETE")

@@ -3,8 +3,8 @@
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
+import probatio
 import pytest
-import voluptuous as vol
 
 from homeassistant.core import SupportsResponse
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
@@ -102,7 +102,7 @@ async def test_stop_needs_no_lookup_of_patterns(actions, speaker):
     {"animation": "PULSE", "transition": "OTHER"}, {"device_id": ["bar"], "animation": "WAVE"},
 ])
 async def test_invalid_input_never_contacts_speaker(actions, speaker, options):
-    with pytest.raises(vol.Invalid):
+    with pytest.raises(probatio.Invalid):
         await actions(PLAY, **options)
     assert not speaker.requests
 
